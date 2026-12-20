@@ -195,7 +195,21 @@ h1 em {
   color: var(--mint);
   font-size: clamp(4rem, 7.25vw, 7rem);
 }
-.welcome p:last-child { max-width: 50em; }
+.welcome p:last-of-type { max-width: 50em; }
+.letter-link {
+  display: inline-flex;
+  gap: .6em;
+  align-items: center;
+  color: var(--mint);
+  font-weight: 500;
+  margin-top: 1.15rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+.letter-link span:first-child { text-decoration: underline; text-underline-offset: .3em; }
+.letter-link span:last-child { font-size: 1.35em; }
+.letter-link:hover { color: #fff; }
+.letter-link:focus-visible { outline-color: var(--mint); }
 
 
 .mission { align-items: center; }

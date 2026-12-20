@@ -15,10 +15,11 @@ const english = {
   heroLead: "Starting your own project? The SPRING Endowment Fund offers grants, mentoring and training.",
   heroCtaPrimary: "Apply for support",
   heroAlt: "A mother works on her laptop while two children build a block tower behind her.",
-  welcomeLead: "Maybe you work on your idea in the evenings after the kids fall asleep. Maybe you already have your first customers.",
+  welcomeLead: "How many of our own dreams have we put off until later?",
+  readLetter: "Read the founder’s letter",
   missionAlt: "Two women plan a project together while two children draw by the window behind them.",
-  missionQuote: "“Every new beginning is easier when you do not have to walk it alone. We support women so their skills, courage, and work can grow into lasting self-sufficiency.”",
-  missionQuoteAuthor: "Nadační fond SPRING, Endowment Fund for New Beginnings",
+  missionQuote: "“We don’t want to decide what women’s lives should look like. We want to help create the conditions that allow them to decide for themselves.”",
+  missionQuoteAuthor: "Lenka Knagová, founder of the SPRING Endowment Fund",
   missionEyebrow: "Our mission",
   missionTitle: "You’re not alone.",
   missionHeading: "Which projects",
@@ -142,13 +143,6 @@ const form = document.getElementById("inquiry-form");
 const statusEl = document.getElementById("form-status");
 const copyBtn = document.getElementById("copy-inquiry-btn");
 const manualCopy = document.getElementById("manual-copy");
-const langButtons = document.querySelectorAll("[data-lang]");
-const localized = Array.from(document.querySelectorAll("[data-i18n]"), (element) => {
-  const { attr, i18n } = element.dataset;
-  const cs = attr ? element.getAttribute(attr) : element.textContent;
-  return { element, attr, cs, en: english[i18n] };
-});
-
 let currentLang = "cs";
 
 function clearFeedback() {
@@ -163,32 +157,12 @@ function clearFeedback() {
   manualCopy.value = "";
 }
 
-function applyLanguage(lang) {
-  currentLang = lang === "en" ? "en" : "cs";
-  document.documentElement.lang = currentLang;
-  for (const item of localized) {
-    if (item.attr) item.element.setAttribute(item.attr, item[currentLang]);
-    else item.element.textContent = item[currentLang];
-  }
-  for (const button of langButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.lang === currentLang));
-  }
+initLanguages(english, (lang) => {
+  currentLang = lang;
   const subject = encodeURIComponent(messages[currentLang].donorSubject);
   document.getElementById("donor-email").href = `mailto:info@nfspring.cz?subject=${subject}`;
   clearFeedback();
-}
-
-try {
-  applyLanguage(localStorage.getItem("nfspring_lang"));
-} catch {
-  applyLanguage("cs");
-}
-for (const button of langButtons) {
-  button.addEventListener("click", () => {
-    applyLanguage(button.dataset.lang);
-    try { localStorage.setItem("nfspring_lang", currentLang); } catch { /* Private browsing */ }
-  });
-}
+});
 
 // Keep keyboard focus in a predictable place when the mobile menu opens or closes.
 const menu = document.getElementById("nav-links");

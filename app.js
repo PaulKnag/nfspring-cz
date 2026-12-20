@@ -58,21 +58,24 @@ const english = {
   criteria4: "Potential for sustainable, long-term self-sufficiency.",
   legalNote: "The fund does not cover routine personal living expenses or initiatives without a clear implementation plan. There is no legal entitlement to a grant.",
   formTitle: "Tell us about your project",
-  formIntro: "Prepare an email to lenkaknag@gmail.com or copy your summary. You send the message yourself from your email account.",
+  formIntro: "Send us a message directly using the form below. It goes straight to the founder and we will get back to you soon.",
   labelName: "Your name",
   placeholderName: "e.g., Jana Nováková",
-  labelEmail: "Contact email (optional)",
+  labelEmail: "Contact email",
   placeholderEmail: "jana@example.com",
   labelArea: "Project area",
   optBusiness: "Women-led business / startup",
   optEducation: "Education & professional growth",
   optWellbeing: "Wellbeing, health & sport",
   optCommunity: "Community & public-benefit project",
+  optSupport: "Support the fund / mentoring / professional services",
   optOther: "Other development initiative",
   labelSummary: "Brief project overview and support needed",
   placeholderSummary: "Describe your project, goals, and how support would help...",
-  btnEmail: "Prepare email",
+  btnEmail: "Send message",
   btnCopy: "Copy text",
+  noscriptNote: "Please enable JavaScript to send a message.",
+  footerFormLink: "Send us a message",
   donateEyebrow: "Support new beginnings",
   donateTitle: "Help women take",
   donateAccent: "the first step.",
@@ -120,29 +123,37 @@ const english = {
   footerCourt: "Registered in the Endowment Register at the Regional Court in Ostrava, Section N, Insert 1583.",
 };
 
+const CONTACT_ENDPOINT = "https://score.ratezip.com/nfspring-contact";
+
 const messages = {
   cs: {
-    required: "Prosím vyplňte alespoň jméno a stručný popis záměru.",
+    required: "Prosím vyplňte jméno, kontaktní e-mail a stručný popis záměru.",
     invalid: "Zkontrolujte prosím e-mailovou adresu.",
-    copied: "Shrnutí žádosti bylo zkopírováno do schránky. Můžete jej odeslat na lenkaknag@gmail.com.",
+    copied: "Shrnutí žádosti bylo zkopírováno do schránky.",
     copyFailed: "Text se nepodařilo zkopírovat. Vyberte a zkopírujte ho ručně.",
-    email: "Dokončete odeslání ve své e-mailové aplikaci. Pokud se neotevřela, zkopírujte text a napište na lenkaknag@gmail.com.",
-    donorSubject: "Podpora Nadačního fondu SPRING"
+    sending: "Odesílám zprávu…",
+    sent: "Děkujeme, vaše zpráva byla odeslána. Ozveme se vám co nejdříve.",
+    failed: "Zprávu se nepodařilo odeslat. Zkuste to prosím za chvíli znovu.",
+    rateLimited: "Příliš mnoho odeslaných zpráv za sebou. Zkuste to prosím později."
   },
   en: {
-    required: "Please enter at least your name and a brief project summary.",
+    required: "Please enter your name, contact email, and a brief summary.",
     invalid: "Please check the email address.",
-    copied: "Summary copied to clipboard. You can send it to lenkaknag@gmail.com.",
+    copied: "Summary copied to clipboard.",
     copyFailed: "Select the text below and copy it manually.",
-    email: "Send the message from your email app. If it didn’t open, copy the text and email lenkaknag@gmail.com.",
-    donorSubject: "Supporting the SPRING Endowment Fund"
+    sending: "Sending message…",
+    sent: "Thank you, your message has been sent. We will get back to you soon.",
+    failed: "Could not send your message right now. Please try again in a moment.",
+    rateLimited: "Too many submissions in a short period. Please try again later."
   }
 };
 
 const form = document.getElementById("inquiry-form");
+const submitBtn = document.getElementById("submit-inquiry-btn");
 const statusEl = document.getElementById("form-status");
 const copyBtn = document.getElementById("copy-inquiry-btn");
 const manualCopy = document.getElementById("manual-copy");
+const donorBtn = document.getElementById("donor-email");
 let currentLang = "cs";
 
 function clearFeedback() {
@@ -159,10 +170,17 @@ function clearFeedback() {
 
 initLanguages(english, (lang) => {
   currentLang = lang;
-  const subject = encodeURIComponent(messages[currentLang].donorSubject);
-  document.getElementById("donor-email").href = `mailto:lenkaknag@gmail.com?subject=${subject}`;
   clearFeedback();
 });
+
+if (donorBtn) {
+  donorBtn.addEventListener("click", () => {
+    const areaSelect = document.getElementById("project-area");
+    if (areaSelect) areaSelect.value = "support";
+    const nameInput = document.getElementById("applicant-name");
+    if (nameInput) setTimeout(() => nameInput.focus(), 300);
+  });
+}
 
 // Keep keyboard focus in a predictable place when the mobile menu opens or closes.
 const menu = document.getElementById("nav-links");
@@ -199,48 +217,72 @@ function showError(field, message) {
   return null;
 }
 
-function buildInquiryText() {
+function buildInquiry() {
   clearFeedback();
-  const name = document.getElementById("applicant-name").value.trim();
-  const email = document.getElementById("applicant-email").value.trim();
-  const areaSelect = document.getElementById("project-area");
-  const area = areaSelect.options[areaSelect.selectedIndex].text;
-  const summary = document.getElementById("project-summary").value.trim();
-
-  if (!name || !summary) {
-    const field = document.getElementById(!name ? "applicant-name" : "project-summary");
-    return showError(field, messages[currentLang].required);
-  }
+  const nameInput = document.getElementById("applicant-name");
   const emailInput = document.getElementById("applicant-email");
-  if (!emailInput.validity.valid) {
-    return showError(emailInput, messages[currentLang].invalid);
-  }
+  const areaSelect = document.getElementById("project-area");
+  const summaryInput = document.getElementById("project-summary");
+  const websiteInput = document.getElementById("applicant-website");
 
-  if (currentLang === "en") {
-    return {
-      subject: `Support Inquiry - ${name}`,
-      body: `Name: ${name}\nEmail: ${email || "(not provided)"}\nProject area: ${area}\n\nProject summary:\n${summary}`
-    };
-  }
-  return {
-    subject: `Žádost o podporu - ${name}`,
-    body: `Jméno: ${name}\nE-mail: ${email || "(neuvedeno)"}\nOblast projektu: ${area}\n\nStručný popis záměru:\n${summary}`
-  };
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const area = areaSelect.options[areaSelect.selectedIndex].text;
+  const summary = summaryInput.value.trim();
+  const website = websiteInput ? websiteInput.value.trim() : "";
+
+  if (!name) return showError(nameInput, messages[currentLang].required);
+  if (!email) return showError(emailInput, messages[currentLang].required);
+  if (!emailInput.validity.valid) return showError(emailInput, messages[currentLang].invalid);
+  if (!summary) return showError(summaryInput, messages[currentLang].required);
+
+  const subject = currentLang === "en" ? `Support Inquiry - ${name}` : `Žádost o podporu - ${name}`;
+  const body =
+    currentLang === "en"
+      ? `Name: ${name}\nEmail: ${email}\nProject area: ${area}\n\nProject summary:\n${summary}`
+      : `Jméno: ${name}\nE-mail: ${email}\nOblast projektu: ${area}\n\nStručný popis záměru:\n${summary}`;
+
+  return { name, email, area, summary, website, lang: currentLang, subject, body };
 }
 
 form.addEventListener("input", clearFeedback);
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const inquiry = buildInquiryText();
+  const inquiry = buildInquiry();
   if (!inquiry) return;
-  const subject = encodeURIComponent(inquiry.subject);
-  const body = encodeURIComponent(inquiry.body);
-  statusEl.textContent = messages[currentLang].email;
-  window.location.href = `mailto:lenkaknag@gmail.com?subject=${subject}&body=${body}`;
+
+  submitBtn.disabled = true;
+  statusEl.textContent = messages[currentLang].sending;
+  try {
+    const resp = await fetch(CONTACT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: inquiry.name,
+        email: inquiry.email,
+        area: inquiry.area,
+        summary: inquiry.summary,
+        website: inquiry.website,
+        lang: inquiry.lang
+      })
+    });
+    if (resp.ok) {
+      form.reset();
+      statusEl.textContent = messages[currentLang].sent;
+    } else if (resp.status === 429) {
+      statusEl.textContent = messages[currentLang].rateLimited;
+    } else {
+      statusEl.textContent = messages[currentLang].failed;
+    }
+  } catch {
+    statusEl.textContent = messages[currentLang].failed;
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 
 copyBtn.addEventListener("click", async () => {
-  const inquiry = buildInquiryText();
+  const inquiry = buildInquiry();
   if (!inquiry) return;
   const text = `${inquiry.subject}\n\n${inquiry.body}`;
   try {

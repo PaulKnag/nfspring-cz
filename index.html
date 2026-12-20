@@ -1,275 +1,276 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nadační fond SPRING | Nadační fond nových začátků</title>
-  <meta name="description" content="Nadační fond SPRING pomáhá ženám postavit se na vlastní nohy, rozvíjet začínající projekty a uskutečnit jejich profesní ambice." />
+  <meta name="google" content="notranslate" />
+  <title data-i18n="pageTitle">Nadační fond SPRING | Nadační fond nových začátků</title>
+  <meta name="description" data-i18n="metaDesc" data-attr="content" content="Nadační fond SPRING pomáhá ženám postavit se na vlastní nohy, rozvíjet začínající projekty a uskutečnit jejich profesní ambice." />
   <meta property="og:title" content="Nadační fond SPRING - nadační fond nových začátků" />
   <meta property="og:description" content="Pomáháme ženám postavit se na vlastní nohy a uskutečnit své profesní ambice." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nfspring.cz/" />
   <meta property="og:image" content="https://nfspring.cz/assets/logo.png" />
+  <meta name="theme-color" content="#faf9f1" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
 </head>
-<body>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.8c-2.3-2.5-6.1-2.3-8.5.6C9.6 3.5 5.8 3.3 3.5 5.8c-2.2 2.4-1.9 6.1.4 8.4L12 22l8.1-7.8c2.3-2.3 2.6-6 .4-8.4Z"/></symbol>
+    <symbol id="seedling" viewBox="0 0 48 48">
+      <path d="M25 43C26 31 23 23 12 15m12 15C5 31 4 19 3 9c8 0 23 4 21 21ZM24 32c.5-13 8-19 13-23M26 23c-1-13 5-19 18-20 0 12-4 20-18 20Z"/>
+    </symbol>
+    <symbol id="grant" viewBox="0 0 48 48">
+      <circle cx="25" cy="14" r="10"/><path d="M25 18v-6m0 4c-4 0-5-3-5-5 3 0 5 1 5 5Zm0-2c4 0 5-2 5-5-3 0-5 1-5 5ZM3 28h7v15H3zM10 31l5-2c3-1.5 5-1.5 8 0l4 2h5c4 0 4 5 0 5H21m14-3 6-4c3-2 6 2 3 5l-11 8c-1.5 1-3 1-5 1l-18-3"/>
+    </symbol>
+    <symbol id="talk" viewBox="0 0 48 48">
+      <path d="M18 5C9 5 3 10 3 18c0 4 1.7 7.1 5 10l-2 8 9-5 3 .2c9 0 16-5 16-13S27 5 18 5Z"/>
+      <path d="M35 18c6 1 10 6 10 11 0 3-1 5-4 8l2 7-9-4c-7 1-12-1-15-5M11 16h15m-15 5h9"/>
+    </symbol>
+    <symbol id="study" viewBox="0 0 48 48">
+      <path d="M24 14C18 9 11 8 3 8v29c8 0 15 1 21 6 6-5 13-6 21-6V8c-8 0-15 1-21 6Zm0 0v29M10 17l8 2m-8 5 8 2m12-7 8-2m-8 9 8-2"/>
+    </symbol>
+    <symbol id="tools" viewBox="0 0 48 48">
+      <path d="M28 9H8a3 3 0 0 0-3 3v22m38 0V21M2 34h44l-3 6H5Zm17-12-4-4 4-4m6 0-2 8m6-8 4 4-4 4M38 2c-.7 6-2.4 8.1-8 9 5.6.9 7.3 3 8 9 .8-6 2.4-8.1 8-9-5.6-.9-7.2-3-8-9Z"/>
+    </symbol>
+  </svg>
+
+  <a href="#obsah" class="skip" data-i18n="skip">Přejít na obsah</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Nadační fond SPRING">
-        <img src="assets/logo.png" alt="Nadační fond SPRING logo" />
-      </a>
-
-      <nav aria-label="Hlavní navigace">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#poslani" data-i18n="navMission">Poslání</a></li>
-          <li><a href="#jak-pomahame" data-i18n="navSupport">Jak pomáháme</a></li>
-          <li><a href="#zadost" data-i18n="navApply">Pro žadatelky</a></li>
-          <li><a href="#podpora" data-i18n="navDonate">Podpořte nás</a></li>
-          <li><a href="#o-fondu" data-i18n="navAbout">O fondu</a></li>
-          <li><a href="#kontakt" data-i18n="navContact">Kontakt</a></li>
-        </ul>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><img width="720" height="271" src="assets/logo.png" alt="Nadační fond SPRING" /></a>
+      <nav id="nav-links" aria-label="Hlavní navigace" data-i18n="navigation" data-attr="aria-label">
+        <a href="#poslani" data-i18n="navMission">Poslání</a>
+        <a href="#jak-pomahame" data-i18n="navSupport">Jak pomáháme</a>
+        <a href="#zadost" data-i18n="navApply">Pro žadatelky</a>
+        <a href="#o-fondu" data-i18n="navAbout">O fondu</a>
+        <a href="#kontakt" data-i18n="navContact">Kontakt</a>
       </nav>
-
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="cs" aria-pressed="true">CZ</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <div class="actions">
+        <div class="languages" role="group" aria-label="Jazyk / Language">
+          <button type="button" lang="cs" data-lang="cs" aria-pressed="true" aria-label="Česky">CZ</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+        <a class="button donate" href="#podpora">
+          <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+          <span data-i18n="navDonate">Podpořte nás</span>
+        </a>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
+  <main id="obsah">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#seedling"/></svg>
+            <span data-i18n="heroEyebrow">Nadační fond SPRING</span>
+          </div>
+          <h1 id="hero-title">
+            <span data-i18n="headline">Nové začátky</span><br />
+            <span data-i18n="for">pro</span> <em><span data-i18n="women">ženy.</span>
+              <svg viewBox="0 0 215 23" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M2 17C41 4 133-5 211 8c6 1 3 5-1 5C132 7 57 15 7 22c-5 1-9-3-5-5Z"/>
+              </svg>
+            </em>
+          </h1>
+          <p data-i18n="heroLead">Pomáháme ženám po celém Česku rozjet vlastní projekty a získat profesní nezávislost. Nabízíme nadační příspěvky, mentoring a vzdělávání.</p>
+          <div class="buttons">
+            <a class="button primary" href="#zadost">
+              <span data-i18n="heroCtaPrimary">Požádat o podporu</span>
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a class="text-link" href="#jak-pomahame">
+              <span data-i18n="navSupport">Jak pomáháme</span>
+              <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="portrait" aria-hidden="true">
+          <div class="sun"></div>
+          <img src="assets/spring-portrait.webp" alt="" width="1402" height="1122" fetchpriority="high" />
+          <svg class="rays" viewBox="0 0 110 96" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+            <path d="M18 23q18 12 39 42M73 6q2 20 9 42M4 74q15 0 33 10" />
+          </svg>
+          <svg class="sprig" viewBox="0 0 260 300" fill="currentColor">
+            <path d="M25 314C138 240 104 135 235 42" fill="none" stroke="currentColor" stroke-width="6"/>
+            <path d="M142 148C145 63 203 47 255 24c-2 50-47 117-113 124ZM106 222C54 188 37 124 77 63c30 45 51 92 29 159ZM68 282c33-90 101-102 177-108-27 78-95 110-177 108Z"/>
+            <path d="M84 269q69-50 118-73M103 218q0-48-21-103m63 28 71-79" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <nav class="quick-links" aria-label="Možnosti podpory" data-i18n="supportNav" data-attr="aria-label">
+      <div class="wrap">
+        <a href="#prispevky">
+          <svg aria-hidden="true" class="icon topic-icon"><use href="#grant"/></svg>
+          <span data-i18n="prispevky">Příspěvky</span>
+          <svg aria-hidden="true" class="icon diagonal"><use href="#arrow"/></svg>
+        </a>
+        <a href="#mentoring">
+          <svg aria-hidden="true" class="icon topic-icon"><use href="#talk"/></svg>
+          <span data-i18n="mentoring">Mentoring</span>
+          <svg aria-hidden="true" class="icon diagonal"><use href="#arrow"/></svg>
+        </a>
+        <a href="#vzdelavani">
+          <svg aria-hidden="true" class="icon topic-icon"><use href="#study"/></svg>
+          <span data-i18n="vzdelavani">Vzdělávání</span>
+          <svg aria-hidden="true" class="icon diagonal"><use href="#arrow"/></svg>
+        </a>
+        <a href="#technologie">
+          <svg aria-hidden="true" class="icon topic-icon"><use href="#tools"/></svg>
+          <span data-i18n="technologie">Technologie</span>
+          <svg aria-hidden="true" class="icon diagonal"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </nav>
+
+    <section class="section wrap split mission" id="poslani">
+      <div class="mission-photo">
+        <img src="assets/hero-women-spring.jpg" width="1152" height="864" loading="lazy" alt="Dvě ženy plánují společný projekt v ateliéru" data-i18n="missionAlt" data-attr="alt" />
+        <figure>
+          <blockquote data-i18n="missionQuote">„Každý nový začátek je lehčí, když víte, že na něj nejste sama. Podporujeme ženy v tom, aby jejich schopnosti, odvaha a práce přerostly v dlouhodobou soběstačnost.“</blockquote>
+          <figcaption data-i18n="missionQuoteAuthor">Nadační fond SPRING, nadační fond nových začátků</figcaption>
+        </figure>
+      </div>
+      <div class="mission-copy">
+        <p class="eyebrow" data-i18n="missionEyebrow">Naše poslání</p>
+        <h2 data-i18n="missionTitle">Na nový začátek nemusíte být sama.</h2>
+        <p class="lead" data-i18n="missionSubtitle">Z Ostravy podporujeme ženy z celé republiky. Pomáháme jim postavit se na vlastní nohy a rozvíjet projekty, které budou časem fungovat samostatně.</p>
+        <div class="pillars">
+          <details>
+            <summary data-i18n="pillar1Title">Podnikání a profesní začátky</summary>
+            <p data-i18n="pillar1Text">Podporujeme vznik a rozvoj začínajících projektů, podnikatelských iniciativ a start-upů, zejména vedených ženami, které mají potenciál dlouhodobé soběstačnosti a pozitivního společenského přínosu.</p>
+          </details>
+          <details>
+            <summary data-i18n="pillar2Title">Zdraví, vzdělávání a osobní růst</summary>
+            <p data-i18n="pillar2Text">Rozvíjíme iniciativy v oblasti duševního a fyzického zdraví, vzdělávání, sportu, osobního i profesního rozvoje a vědomého přístupu k životu.</p>
+          </details>
+          <details>
+            <summary data-i18n="pillar3Title">Komunitní projekty</summary>
+            <p data-i18n="pillar3Text">Zaměřujeme se na kreativní, inovativní a komunitní projekty s konkrétním plánem realizace, praktickým přínosem a trvalým společenským dopadem.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="help section" id="jak-pomahame">
+      <div class="wrap split">
         <div>
-          <span class="eyebrow" data-i18n="heroEyebrow">Nadační fond nových začátků · Ostrava</span>
-          <h1 data-i18n="heroTitle">Pomáháme ženám postavit se na vlastní nohy a uskutečnit své profesní ambice.</h1>
-          <p class="lead" data-i18n="heroLead">
-            Nadační fond SPRING podporuje ženy na prahu nových životních a profesních začátků. Poskytujeme cílenou rozvojovou podporu, mentoring a nadační příspěvky projektům s reálným plánem, smysluplným přínosem a potenciálem dlouhodobé soběstačnosti.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#zadost" data-i18n="heroCtaPrimary">Požádat o podporu</a>
-            <a class="btn btn-secondary" href="#podpora" data-i18n="heroCtaSecondary">Jak můžete pomoci</a>
-          </div>
-          <div class="hero-meta">
+          <p class="eyebrow" data-i18n="helpEyebrow">Jak pomáháme</p>
+          <h2 data-i18n="helpTitle">Co váš projekt potřebuje?</h2>
+          <p class="lead" data-i18n="helpSubtitle">Podporujeme rozjezd i další růst projektů. Pomůžeme vám s konkrétními náklady na vývoj, provoz nebo realizaci vašeho záměru.</p>
+          <a class="button primary" href="#zadost">
+            <span data-i18n="heroCtaPrimary">Požádat o podporu</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+        <div>
+          <article id="prispevky" tabindex="-1">
+            <svg aria-hidden="true" class="icon topic-icon"><use href="#grant"/></svg>
             <div>
-              <strong data-i18n="heroMeta1Val">18. listopadu 2026</strong>
-              <span data-i18n="heroMeta1Label">Založeno</span>
+              <h3 data-i18n="card1Title">Nadační příspěvky</h3>
+              <p data-i18n="card1Text">Jednorázové nebo opakované příspěvky na konkrétní náklady nutné k rozjezdu, profesionalizaci nebo udržitelnému růstu vašeho projektu.</p>
             </div>
+          </article>
+          <article id="mentoring" tabindex="-1">
+            <svg aria-hidden="true" class="icon topic-icon"><use href="#talk"/></svg>
             <div>
-              <strong data-i18n="heroMeta2Val">Ostrava a celá ČR</strong>
-              <span data-i18n="heroMeta2Label">Působnost</span>
+              <h3 data-i18n="card2Title">Mentoring a odborné poradenství</h3>
+              <p data-i18n="card2Text">Sdílení praktických zkušeností, konzultace k podnikatelskému plánu a odborné zázemí, které pomůže překonat nejnáročnější fázi začátku.</p>
             </div>
+          </article>
+          <article id="vzdelavani" tabindex="-1">
+            <svg aria-hidden="true" class="icon topic-icon"><use href="#study"/></svg>
             <div>
-              <strong data-i18n="heroMeta3Val">IČO 302 69 016</strong>
-              <span data-i18n="heroMeta3Label">Identifikace</span>
+              <h3 data-i18n="card4Title">Vzdělávání a rozvoj dovedností</h3>
+              <p data-i18n="card4Text">Cílené vzdělávání, profesní kurzy a rozvoj klíčových kompetencí, které posilují dlouhodobou samostatnost zakladatelek.</p>
             </div>
-          </div>
-        </div>
-
-        <div class="hero-media">
-          <div class="hero-photo-wrap">
-            <img src="assets/hero-women-spring.jpg" alt="Ženy spolupracující na novém profesním projektu v prosluněném studiu" />
-          </div>
-          <div class="hero-badge">
-            <p class="hero-badge-title" data-i18n="heroBadgeTitle">Nový začátek s pevným zázemím</p>
-            <p data-i18n="heroBadgeText">Praktická pomoc pro ženy, které budují vlastní profesní cestu a samostatnost.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mission -->
-    <section class="section section-tinted" id="poslani">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="missionEyebrow">Naše poslání</span>
-          <h2 data-i18n="missionTitle">Podpora, která otevírá dveře k samostatnosti</h2>
-          <p data-i18n="missionSubtitle">Věříme, že dobrý nápad a odhodlání si zaslouží konkrétní zázemí v klíčovém okamžiku rozjezdu.</p>
-        </div>
-
-        <div class="mission-layout">
-          <div class="mission-quote">
-            <blockquote data-i18n="missionQuote">
-              „Každý nový začátek je lehčí, když víte, že na něj nejste sama. Podporujeme ženy v tom, aby jejich schopnosti, odvaha a práce přerostly v dlouhodobou soběstačnost.“
-            </blockquote>
-            <cite data-i18n="missionQuoteAuthor">Nadační fond SPRING, nadační fond nových začátků</cite>
-          </div>
-
-          <div class="pillar-list">
-            <article class="pillar-item">
-              <div class="pillar-num" data-i18n="pillar1Tag">01 · Podnikání a profesní start</div>
-              <h3 data-i18n="pillar1Title">Začínající projekty vedené ženami</h3>
-              <p data-i18n="pillar1Text">
-                Podporujeme vznik a rozvoj začínajících projektů, podnikatelských iniciativ a start-upů, zejména vedených ženami, které mají potenciál dlouhodobé soběstačnosti a pozitivního společenského přínosu.
-              </p>
-            </article>
-
-            <article class="pillar-item">
-              <div class="pillar-num" data-i18n="pillar2Tag">02 · Zdraví a rovnováha</div>
-              <h3 data-i18n="pillar2Title">Wellbeing, vzdělávání a osobní růst</h3>
-              <p data-i18n="pillar2Text">
-                Rozvíjíme iniciativy v oblasti duševního a fyzického zdraví, vzdělávání, sportu, osobního i profesního rozvoje a vědomého přístupu k životu.
-              </p>
-            </article>
-
-            <article class="pillar-item">
-              <div class="pillar-num" data-i18n="pillar3Tag">03 · Udržitelný dopad</div>
-              <h3 data-i18n="pillar3Title">Smysluplné komunitní a veřejně prospěšné aktivity</h3>
-              <p data-i18n="pillar3Text">
-                Zaměřujeme se na kreativní, inovativní a komunitní projekty s konkrétním plánem realizace, praktickým přínosem a trvalým společenským dopadem.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How we help -->
-    <section class="section" id="jak-pomahame">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="helpEyebrow">Jak pomáháme</span>
-          <h2 data-i18n="helpTitle">Praktická podpora zaměřená na skutečný posun</h2>
-          <p data-i18n="helpSubtitle">
-            Podpora je určena především na rozvojové, provozní a realizační náklady spojené se vznikem, profesionalizací nebo růstem projektu.
-          </p>
-        </div>
-
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-              </svg>
-            </div>
-            <h3 data-i18n="card1Title">Nadační příspěvky</h3>
-            <p data-i18n="card1Text">
-              Jednorázové nebo opakované příspěvky na konkrétní náklady nutné k rozjezdu, profesionalizaci nebo udržitelnému růstu vašeho projektu.
-            </p>
           </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
+          <article id="technologie" tabindex="-1">
+            <svg aria-hidden="true" class="icon topic-icon"><use href="#tools"/></svg>
+            <div>
+              <h3 data-i18n="card3Title">Technologie, produkt a marketing</h3>
+              <p data-i18n="card3Text">Podpora technologického a produktového vývoje, tvorby produktů a služeb, webové prezentace, marketingu a propagace.</p>
             </div>
-            <h3 data-i18n="card2Title">Mentoring a odborné poradenství</h3>
-            <p data-i18n="card2Text">
-              Sdílení praktických zkušeností, konzultace k podnikatelskému plánu a odborné zázemí, které pomůže překonat nejnáročnější fázi začátku.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                <line x1="8" y1="21" x2="16" y2="21" />
-                <line x1="12" y1="17" x2="12" y2="21" />
-              </svg>
-            </div>
-            <h3 data-i18n="card3Title">Technologie, produkt a marketing</h3>
-            <p data-i18n="card3Text">
-              Podpora technologického a produktového vývoje, tvorby produktů a služeb, webové prezentace, marketingu a propagace.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-              </svg>
-            </div>
-            <h3 data-i18n="card4Title">Vzdělávání a rozvoj dovedností</h3>
-            <p data-i18n="card4Text">
-              Cílené vzdělávání, profesní kurzy a rozvoj klíčových kompetencí, které posilují dlouhodobou samostatnost zakladatelek.
-            </p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- Apply -->
-    <section class="section section-tinted" id="zadost">
-      <div class="container apply-grid">
+    <section class="section" id="zadost">
+      <div class="wrap split apply-grid">
         <div>
           <span class="eyebrow" data-i18n="applyEyebrow">Pro žadatelky</span>
           <h2 data-i18n="applyTitle">Jak požádat o podporu</h2>
-          <p class="lead" style="margin-top: 14px; margin-bottom: 18px;" data-i18n="applySubtitle">
+          <p class="lead" data-i18n="applySubtitle">
             Hledáme konkrétní, promyšlené záměry, které mají jasný plán a potenciál dlouhodobě fungovat.
           </p>
 
           <div class="steps-list">
             <div class="step-row">
-              <span class="step-circle">1</span>
+              <span class="step-circle" aria-hidden="true">1</span>
               <div>
-                <h4 data-i18n="step1Title">1. Představte svůj projekt</h4>
+                <h3 data-i18n="step1Title">Představte svůj projekt</h3>
                 <p data-i18n="step1Text">Stručně popište, na čem pracujete, jakou podporu potřebujete a jak vám pomůže k profesní samostatnosti.</p>
               </div>
             </div>
             <div class="step-row">
-              <span class="step-circle">2</span>
+              <span class="step-circle" aria-hidden="true">2</span>
               <div>
-                <h4 data-i18n="step2Title">2. Posouzení správní radou</h4>
+                <h3 data-i18n="step2Title">Posouzení správní radou</h3>
                 <p data-i18n="step2Text">Správní rada posuzuje každou žádost individuálně podle reálné realizovatelnosti, přínosu a dlouhodobé udržitelnosti.</p>
               </div>
             </div>
             <div class="step-row">
-              <span class="step-circle">3</span>
+              <span class="step-circle" aria-hidden="true">3</span>
               <div>
-                <h4 data-i18n="step3Title">3. Cílená podpora a realizace</h4>
+                <h3 data-i18n="step3Title">Cílená podpora a realizace</h3>
                 <p data-i18n="step3Text">Vybraným projektům poskytujeme nadační příspěvek, mentoring nebo úhradu konkrétních rozvojových nákladů.</p>
               </div>
             </div>
           </div>
 
-          <div class="criteria-box">
-            <h4 data-i18n="criteriaTitle">Na co při posuzování hledíme</h4>
+          <details class="criteria-box">
+            <summary data-i18n="criteriaTitle">Na co při posuzování hledíme</summary>
             <ul>
               <li data-i18n="criteria1">Odbornost, zkušenosti a odhodlání zakladatelky či týmu.</li>
               <li data-i18n="criteria2">Konkrétní a reálný plán realizace a kvalita zpracování.</li>
               <li data-i18n="criteria3">Praktický přínos pro jednotlivce, komunitu nebo společnost.</li>
               <li data-i18n="criteria4">Potenciál dlouhodobě udržitelného a soběstačného fungování.</li>
             </ul>
-          </div>
+          </details>
           <p class="legal-note" data-i18n="legalNote">
             Nadační fond není určen k financování běžných osobních životních nákladů ani projektů bez jasného realizačního přínosu. Na poskytnutí nadačního příspěvku není právní nárok.
           </p>
         </div>
 
         <div class="form-card">
-          <h3 data-i18n="formTitle">Předběžná poptávka podpory</h3>
+          <h3 data-i18n="formTitle">Představte nám svůj projekt</h3>
           <p class="form-intro" data-i18n="formIntro">
-            Vyplňte stručný přehled svého záměru. Kliknutím níže připravíte hotový e-mail pro náš tým nebo si shrnutí zkopírujete.
+            Připravte si e-mail pro info@nfspring.cz nebo si text zkopírujte. Zprávu odešlete sami ze své e-mailové schránky.
           </p>
 
-          <form id="inquiry-form" novalidate>
+          <form id="inquiry-form" novalidate hidden>
             <div class="form-field">
               <label for="applicant-name" data-i18n="labelName">Vaše jméno</label>
-              <input id="applicant-name" name="name" type="text" required data-i18n-placeholder="placeholderName" placeholder="Např. Jana Nováková" />
+              <input id="applicant-name" name="name" type="text" autocomplete="name" required data-attr="placeholder" data-i18n="placeholderName" placeholder="Např. Jana Nováková" />
             </div>
 
             <div class="form-field">
-              <label for="applicant-email" data-i18n="labelEmail">Kontaktní e-mail</label>
-              <input id="applicant-email" name="email" type="email" data-i18n-placeholder="placeholderEmail" placeholder="jana@example.cz" />
+              <label for="applicant-email" data-i18n="labelEmail">Kontaktní e-mail (nepovinné)</label>
+              <input id="applicant-email" name="email" type="email" autocomplete="email" data-attr="placeholder" data-i18n="placeholderEmail" placeholder="jana@example.cz" />
             </div>
 
             <div class="form-field">
@@ -285,27 +286,29 @@
 
             <div class="form-field">
               <label for="project-summary" data-i18n="labelSummary">Stručný popis záměru a potřebné podpory</label>
-              <textarea id="project-summary" name="summary" required data-i18n-placeholder="placeholderSummary" placeholder="Popište svůj projekt, cíl a na co konkrétně by podpora pomohla..."></textarea>
+              <textarea id="project-summary" name="summary" required data-attr="placeholder" data-i18n="placeholderSummary" placeholder="Popište svůj projekt, cíl a na co konkrétně by podpora pomohla..."></textarea>
             </div>
 
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" data-i18n="btnEmail">Připravit e-mail</button>
-              <button type="button" class="btn btn-secondary" id="copy-inquiry-btn" data-i18n="btnCopy">Zkopírovat text</button>
+            <div class="buttons">
+              <button type="submit" class="button primary" data-i18n="btnEmail">Připravit e-mail</button>
+              <button type="button" class="text-link" id="copy-inquiry-btn" data-i18n="btnCopy">Zkopírovat text</button>
             </div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <textarea id="manual-copy" aria-labelledby="form-status" readonly hidden></textarea>
           </form>
+          <noscript><a href="mailto:info@nfspring.cz">info@nfspring.cz</a></noscript>
         </div>
       </div>
     </section>
 
     <!-- Support / Partner -->
-    <section class="section" id="podpora">
-      <div class="container">
+    <section class="section donor" id="podpora">
+      <div class="wrap">
         <div class="donate-banner">
           <span class="eyebrow" data-i18n="donateEyebrow">Podpořte nové začátky</span>
-          <h2 data-i18n="donateTitle">Staňte se součástí změny, která má trvalý dopad</h2>
-          <p class="lead" style="margin-top: 14px; margin-bottom: 0;" data-i18n="donateLead">
-            Každý dar, odborná rada i partnerství pomáhá ženám proměnit jejich talent a odhodlání ve fungující profesní budoucnost.
+          <h2 data-i18n="donateTitle">Pomozte ženám udělat první krok.</h2>
+          <p class="lead" data-i18n="donateLead">
+            Zapojte se jako dárce, mentor nebo firemní partner.
           </p>
 
           <div class="donate-ways">
@@ -323,60 +326,60 @@
             </div>
           </div>
 
-          <div class="hero-actions">
-            <a class="btn btn-light" href="mailto:info@nfspring.cz?subject=Podpora%20Nada%C4%8Dn%C3%ADho%20fondu%20SPRING" data-i18n="donateCtaPrimary">Napsat ohledně podpory</a>
-            <a class="btn btn-outline-light" href="#o-fondu" data-i18n="donateCtaSecondary">Údaje o fondu</a>
+          <div class="buttons">
+            <a class="button donate" id="donor-email" href="mailto:info@nfspring.cz?subject=Podpora%20Nada%C4%8Dn%C3%ADho%20fondu%20SPRING" data-i18n="donateCtaPrimary">Nabídnout pomoc</a>
+            <a class="text-link" href="#o-fondu" data-i18n="donateCtaSecondary">Údaje o fondu</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- About & Transparency -->
-    <section class="section section-tinted" id="o-fondu">
-      <div class="container">
+    <section class="section" id="o-fondu">
+      <div class="wrap">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="aboutEyebrow">O fondu a transparentnost</span>
-          <h2 data-i18n="aboutTitle">Oficiální údaje a zásady hospodaření</h2>
+          <span class="eyebrow" data-i18n="aboutEyebrow">Transparentnost</span>
+          <h2 data-i18n="aboutTitle">Údaje o fondu a hospodaření</h2>
           <p data-i18n="aboutSubtitle">
             Zakládáme si na otevřenosti, řádném účetnictví a jasných pravidlech zakotvených v zakládací listině.
           </p>
         </div>
 
-        <div class="registry-grid">
+        <div class="registry-grid split">
           <div class="registry-card">
             <h3 data-i18n="regCardTitle">Výpis z nadačního rejstříku</h3>
             <table class="registry-table">
               <tbody>
                 <tr>
-                  <th data-i18n="regNameLabel">Název</th>
+                  <th scope="row" data-i18n="regNameLabel">Název</th>
                   <td data-i18n="regNameVal">Nadační fond SPRING - nadační fond nových začátků</td>
                 </tr>
                 <tr>
-                  <th data-i18n="regFormLabel">Právní forma</th>
+                  <th scope="row" data-i18n="regFormLabel">Právní forma</th>
                   <td data-i18n="regFormVal">Nadační fond</td>
                 </tr>
                 <tr>
-                  <th data-i18n="regIcoLabel">IČO</th>
+                  <th scope="row" data-i18n="regIcoLabel">IČO</th>
                   <td data-i18n="regIcoVal">302 69 016</td>
                 </tr>
                 <tr>
-                  <th data-i18n="regFileLabel">Spisová značka</th>
+                  <th scope="row" data-i18n="regFileLabel">Spisová značka</th>
                   <td data-i18n="regFileVal">N 1583 vedená u Krajského soudu v Ostravě</td>
                 </tr>
                 <tr>
-                  <th data-i18n="regDateLabel">Datum vzniku a zápisu</th>
+                  <th scope="row" data-i18n="regDateLabel">Datum vzniku a zápisu</th>
                   <td data-i18n="regDateVal">18. listopadu 2026</td>
                 </tr>
                 <tr>
-                  <th data-i18n="regAddrLabel">Sídlo</th>
+                  <th scope="row" data-i18n="regAddrLabel">Sídlo</th>
                   <td data-i18n="regAddrVal">28. října 810/246, Mariánské Hory, 709 00 Ostrava</td>
                 </tr>
                 <tr>
-                  <th data-i18n="regChairLabel">Zakladatelka a předsedkyně správní rady</th>
+                  <th scope="row" data-i18n="regChairLabel">Zakladatelka a předsedkyně správní rady</th>
                   <td data-i18n="regChairVal">Lenka Knagová</td>
                 </tr>
                 <tr>
-                  <th data-i18n="regAuditorLabel">Revizor</th>
+                  <th scope="row" data-i18n="regAuditorLabel">Revizor</th>
                   <td data-i18n="regAuditorVal">Jan Říčný</td>
                 </tr>
               </tbody>
@@ -406,27 +409,27 @@
   </main>
 
   <footer class="site-footer" id="kontakt">
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo.png" alt="Nadační fond SPRING" />
+          <a href="#top" class="brand"><img width="720" height="271" src="assets/logo.png" alt="Nadační fond SPRING" /></a>
           <p data-i18n="footerDesc">
             Nadační fond nových začátků podporující ženy na cestě k profesní samostatnosti, rozvoji projektů a vyváženému životu.
           </p>
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footerContactTitle">Kontakt</h4>
+          <h3 data-i18n="footerContactTitle">Kontakt</h3>
           <a href="mailto:info@nfspring.cz">info@nfspring.cz</a>
           <a href="https://nfspring.cz">nfspring.cz</a>
           <p>IČO: 302 69 016</p>
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footerSeatTitle">Sídlo fondu</h4>
+          <h3 data-i18n="footerSeatTitle">Sídlo fondu</h3>
           <p>Nadační fond SPRING - nadační fond nových začátků</p>
           <p>28. října 810/246, Mariánské Hory</p>
-          <p>709 00 Ostrava, Česká republika</p>
+          <p>709 00 Ostrava, <span data-i18n="country">Česká republika</span></p>
         </div>
       </div>
 
@@ -437,6 +440,5 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
 </body>
 </html>

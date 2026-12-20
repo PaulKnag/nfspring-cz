@@ -197,23 +197,27 @@ h1 em svg {
   text-wrap: pretty;
 }
 .portrait {
+  --sun: ellipse 49.5% 61.875% at 50% 66%;
   position: absolute;
   isolation: isolate;
   bottom: 0;
   right: -5%;
   width: 58%;
 }
-.portrait img { position: relative; width: 100%; }
+.portrait img {
+  position: relative;
+  width: 100%;
+  /* Follow the sun around the shoulder, leaving the hair and laptop outside it. */
+  mask-image: linear-gradient(#000 43%, transparent 43%),
+    linear-gradient(to right, #000 80%, transparent 80%),
+    radial-gradient(var(--sun), #000 calc(100% - 1px), transparent 100%);
+}
 .sun {
   position: absolute;
-  width: 99%;
-  aspect-ratio: 1;
-  bottom: -28%;
-  left: .5%;
-  border-radius: 50%;
-  background: #d4ed89;
+  inset: 0;
+  background: radial-gradient(var(--sun), #d4ed89 calc(100% - 1px), transparent 100%);
 }
-.rays { position: absolute; width: 14%; left: 1.1%; top: 1.5%; color: var(--green); }
+.rays { position: absolute; width: 14%; left: 3%; top: 8%; color: var(--green); }
 .sprig { position: absolute; width: 32%; right: -1.25%; bottom: -2%; color: var(--lime); }
 
 /* Program shortcuts */
@@ -481,8 +485,7 @@ noscript a { text-decoration: underline; }
   :lang(en) h1 { font-size: min(11.1vw, 5rem); }
   .hero-copy p { max-width: 32rem; }
   .hero-copy .buttons { font-size: 1rem; gap: 1rem 1.8rem; }
-  .portrait { position: relative; width: min(100%, 34rem); margin: 2rem auto 0; right: auto; }
-  .sun { width: 103%; left: -1.5%; bottom: -34%; }
+  .portrait { --sun: ellipse 50% 62.5% at 50% 68%; position: relative; width: min(100%, 34rem); margin: 2rem auto 0; right: auto; }
   .quick-links .wrap { grid-template-columns: repeat(2, 1fr); row-gap: 1rem; padding-block: 1.4rem; }
   .quick-links a { gap: 1rem; min-height: 2.6rem; font-size: 1.12rem; }
   .quick-links a:nth-child(odd) { border-left: 0; }
@@ -512,7 +515,6 @@ noscript a { text-decoration: underline; }
   .hero-copy .button, .hero-copy .text-link { gap: .38rem; }
   .hero-copy .buttons .icon { width: 1.12rem; height: 1.12rem; }
   .portrait { width: 105%; left: -2.5%; margin-top: 1.75rem; }
-  .rays { left: 1%; top: 1%; }
   .quick-links .wrap { width: 96%; }
   .quick-links a { gap: .42rem; font-size: clamp(.9rem, 3.9vw, 1.05rem); }
   .quick-links .topic-icon { width: 1.75rem; height: 1.75rem; }

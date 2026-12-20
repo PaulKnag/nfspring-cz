@@ -10,23 +10,19 @@ const english = {
   navAbout: "About the fund",
   navContact: "Contact",
   navDonate: "Support us",
-  heroEyebrow: "SPRING Endowment Fund",
   headline: "New beginnings",
-  for: "for",
-  women: "women.",
-  heroLead: "We help women across Czechia start their own projects and build independent careers through grants, mentoring and education.",
+  headlineMoms: "for working moms",
+  heroLead: "Starting your own project? The SPRING Endowment Fund offers grants, mentoring and training.",
   heroCtaPrimary: "Apply for support",
   heroAlt: "A mother works on her laptop while two children build a block tower behind her.",
-  supportNav: "Types of support",
-  prispevky: "Grants",
-  mentoring: "Mentoring",
-  vzdelavani: "Education",
-  technologie: "Technology",
+  welcomeLead: "Maybe you work on your idea in the evenings after the kids fall asleep. Maybe you already have your first customers.",
   missionAlt: "Two women plan a project together while two children draw by the window behind them.",
   missionQuote: "“Every new beginning is easier when you do not have to walk it alone. We support women so their skills, courage, and work can grow into lasting self-sufficiency.”",
   missionQuoteAuthor: "Nadační fond SPRING, Endowment Fund for New Beginnings",
   missionEyebrow: "Our mission",
-  missionTitle: "You don’t have to start alone.",
+  missionTitle: "You’re not alone.",
+  missionHeading: "Which projects",
+  missionAccent: "do we support?",
   missionSubtitle: "Based in Ostrava, we support women across the Czech Republic. We help them build independent careers and develop projects that can sustain themselves.",
   pillar1Title: "Business and career opportunities",
   pillar1Text: "We support the launch and growth of early-stage projects, business initiatives, and startups, especially those led by women, with the potential for long-term self-sufficiency and positive social impact.",
@@ -77,7 +73,8 @@ const english = {
   btnEmail: "Prepare email",
   btnCopy: "Copy text",
   donateEyebrow: "Support new beginnings",
-  donateTitle: "Help women take the first step.",
+  donateTitle: "Help women take",
+  donateAccent: "the first step.",
   donateLead: "Get involved as a donor, mentor or corporate partner.",
   way1Title: "Make a donation",
   way1Text: "Support endowment grants with a one-time or recurring contribution. Donation agreements are available for individual and corporate donors.",
@@ -216,7 +213,7 @@ document.addEventListener("click", (event) => {
 document.addEventListener("focusin", (event) => {
   if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
 });
-window.matchMedia("(max-width: 64rem)").addEventListener("change", () => setMenu(false));
+window.matchMedia("(max-width: 68rem)").addEventListener("change", () => setMenu(false));
 
 // Keep the error in view when returning focus to a field on small screens.
 function showError(field, message) {

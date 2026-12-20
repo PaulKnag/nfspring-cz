@@ -58,7 +58,7 @@ const english = {
   criteria4: "Potential for sustainable, long-term self-sufficiency.",
   legalNote: "The fund does not cover routine personal living expenses or initiatives without a clear implementation plan. There is no legal entitlement to a grant.",
   formTitle: "Tell us about your project",
-  formIntro: "Prepare an email to info@nfspring.cz or copy your summary. You send the message yourself from your email account.",
+  formIntro: "Prepare an email to lenkaknag@gmail.com or copy your summary. You send the message yourself from your email account.",
   labelName: "Your name",
   placeholderName: "e.g., Jana Nováková",
   labelEmail: "Contact email (optional)",
@@ -124,17 +124,17 @@ const messages = {
   cs: {
     required: "Prosím vyplňte alespoň jméno a stručný popis záměru.",
     invalid: "Zkontrolujte prosím e-mailovou adresu.",
-    copied: "Shrnutí žádosti bylo zkopírováno do schránky. Můžete jej odeslat na info@nfspring.cz.",
+    copied: "Shrnutí žádosti bylo zkopírováno do schránky. Můžete jej odeslat na lenkaknag@gmail.com.",
     copyFailed: "Text se nepodařilo zkopírovat. Vyberte a zkopírujte ho ručně.",
-    email: "Dokončete odeslání ve své e-mailové aplikaci. Pokud se neotevřela, zkopírujte text a napište na info@nfspring.cz.",
+    email: "Dokončete odeslání ve své e-mailové aplikaci. Pokud se neotevřela, zkopírujte text a napište na lenkaknag@gmail.com.",
     donorSubject: "Podpora Nadačního fondu SPRING"
   },
   en: {
     required: "Please enter at least your name and a brief project summary.",
     invalid: "Please check the email address.",
-    copied: "Summary copied to clipboard. You can send it to info@nfspring.cz.",
+    copied: "Summary copied to clipboard. You can send it to lenkaknag@gmail.com.",
     copyFailed: "Select the text below and copy it manually.",
-    email: "Send the message from your email app. If it didn’t open, copy the text and email info@nfspring.cz.",
+    email: "Send the message from your email app. If it didn’t open, copy the text and email lenkaknag@gmail.com.",
     donorSubject: "Supporting the SPRING Endowment Fund"
   }
 };
@@ -160,7 +160,7 @@ function clearFeedback() {
 initLanguages(english, (lang) => {
   currentLang = lang;
   const subject = encodeURIComponent(messages[currentLang].donorSubject);
-  document.getElementById("donor-email").href = `mailto:info@nfspring.cz?subject=${subject}`;
+  document.getElementById("donor-email").href = `mailto:lenkaknag@gmail.com?subject=${subject}`;
   clearFeedback();
 });
 
@@ -236,7 +236,7 @@ form.addEventListener("submit", (event) => {
   const subject = encodeURIComponent(inquiry.subject);
   const body = encodeURIComponent(inquiry.body);
   statusEl.textContent = messages[currentLang].email;
-  window.location.href = `mailto:info@nfspring.cz?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:lenkaknag@gmail.com?subject=${subject}&body=${body}`;
 });
 
 copyBtn.addEventListener("click", async () => {

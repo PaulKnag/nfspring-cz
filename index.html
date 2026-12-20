@@ -14,9 +14,10 @@
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=letter" />
+  <link rel="stylesheet" href="styles.css?v=qr" />
   <script src="language.js" defer></script>
-  <script src="app.js?v=letter" defer></script>
+  <script src="qr.js" defer></script>
+  <script src="app.js?v=qr" defer></script>
 </head>
 <body id="top">
   <a href="#obsah" class="skip" data-i18n="skip">Přejít na obsah</a>
@@ -251,6 +252,67 @@
             <div class="donate-way">
               <h3 data-i18n="way3Title">Firemní partnerství</h3>
               <p data-i18n="way3Text">Spojte svou značku s transparentní podporou ženského podnikání, vzdělávání a zdravého rozvoje komunit.</p>
+            </div>
+          </div>
+
+          <div class="donate-box" aria-labelledby="donate-box-title">
+            <div class="donate-controls">
+              <h3 id="donate-box-title" data-i18n="donateBoxTitle">Pošlete dar přes QR Platbu nebo převodem</h3>
+              <p class="donate-box-lead" data-i18n="donateBoxLead">
+                Zvolte pravidelnou měsíční částku nebo jednorázový dar. QR kód se ihned přizpůsobí pro vaši bankovní aplikaci.
+              </p>
+
+              <div class="freq-toggle" role="group" aria-label="Frekvence daru">
+                <button type="button" class="freq-btn active" data-freq="monthly" aria-pressed="true" data-i18n="freqMonthly">Pravidelně měsíčně</button>
+                <button type="button" class="freq-btn" data-freq="once" aria-pressed="false" data-i18n="freqOnce">Jednorázově</button>
+              </div>
+
+              <div class="amount-grid" role="group" aria-label="Výše daru">
+                <button type="button" class="amount-btn" data-amount="300">300 Kč</button>
+                <button type="button" class="amount-btn active" data-amount="500">500 Kč</button>
+                <button type="button" class="amount-btn" data-amount="1000">1 000 Kč</button>
+                <button type="button" class="amount-btn" data-amount="2500">2 500 Kč</button>
+                <button type="button" class="amount-btn" data-amount="0" data-i18n="amountAny">Libovolná</button>
+              </div>
+
+              <div class="custom-amount-row">
+                <label for="custom-amount" data-i18n="customAmountLabel">Jiná částka (Kč)</label>
+                <input id="custom-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Např. 750" data-attr="placeholder" data-i18n="customAmountPlaceholder" />
+              </div>
+
+              <dl class="bank-details">
+                <div>
+                  <dt data-i18n="bankAccLabel">Číslo účtu (Fio banka)</dt>
+                  <dd>
+                    <code>2103687297 / 2010</code>
+                    <button type="button" class="copy-chip" data-copy="2103687297/2010" data-i18n="copyShort">Kopírovat</button>
+                  </dd>
+                </div>
+                <div>
+                  <dt>IBAN</dt>
+                  <dd>
+                    <code>CZ27 2010 0000 0021 0368 7297</code>
+                    <button type="button" class="copy-chip" data-copy="CZ2720100000002103687297" data-i18n="copyShort">Kopírovat</button>
+                  </dd>
+                </div>
+                <div>
+                  <dt>BIC / SWIFT</dt>
+                  <dd><code>FIOBCZPPXXX</code></dd>
+                </div>
+              </dl>
+              <p class="bank-copy-status" id="bank-copy-status" role="status" aria-live="polite"></p>
+              <p class="tax-note" data-i18n="taxNote">Potvrzení o daru nebo darovací smlouvu vám rádi vystavíme na vyžádání přes formulář výše.</p>
+            </div>
+
+            <div class="qr-panel">
+              <div class="qr-frame">
+                <div id="qr-canvas" class="qr-canvas" aria-label="QR Platba">
+                  <img src="assets/fio-qr-platba.png" width="320" height="320" alt="QR Platba Nadační fond SPRING" />
+                </div>
+                <span class="qr-label">QR Platba</span>
+              </div>
+              <p class="qr-summary" id="qr-summary">500 Kč / měsíčně</p>
+              <p class="qr-hint" id="qr-hint" data-i18n="qrHintMonthly">Naskenujte v mobilním bankovnictví a zvolte trvalý příkaz (měsíčně).</p>
             </div>
           </div>
 

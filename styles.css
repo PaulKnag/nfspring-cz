@@ -325,6 +325,208 @@ textarea { display: block; min-height: 9rem; resize: vertical; }
 .donor .buttons { justify-content: center; }
 .donor .button { background: var(--mint); color: var(--navy); }
 .donor .button:hover { background: #fff; }
+
+/* Interactive QR Platba & Bank Transfer donation box */
+.donate-box {
+  background: #fff;
+  color: var(--navy);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  margin: 0 auto 2.5rem;
+  border-radius: 6px;
+}
+.donate-box h3 {
+  color: var(--navy);
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 500;
+  margin-bottom: .45rem;
+}
+.donate-box-lead {
+  color: #465066;
+  font-size: .95rem;
+  line-height: 1.6;
+  margin-bottom: 1.35rem;
+}
+.freq-toggle {
+  display: inline-flex;
+  background: #edf5f4;
+  border: 1px solid #c9dfdc;
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 1.15rem;
+  gap: 4px;
+}
+.freq-btn {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font: 500 .86rem/1 var(--sans);
+  padding: .65rem 1.05rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.freq-btn.active {
+  background: var(--navy);
+  color: #fff;
+}
+.amount-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-bottom: 1rem;
+}
+.amount-btn {
+  border: 1.5px solid #c6d6d6;
+  background: #fff;
+  color: var(--navy);
+  font: 600 .9rem/1 var(--sans);
+  padding: .65rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.amount-btn:hover { border-color: var(--teal); }
+.amount-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.custom-amount-row {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-bottom: 1.35rem;
+}
+.custom-amount-row label {
+  margin: 0;
+  white-space: nowrap;
+  font-size: .86rem;
+}
+.custom-amount-row input {
+  max-width: 11rem;
+  padding: .5rem .7rem;
+  font-size: .92rem;
+}
+.bank-details {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin: 0;
+  display: grid;
+  gap: .55rem;
+}
+.bank-details > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font-size: .88rem;
+}
+.bank-details dt {
+  color: #546075;
+  font-weight: 500;
+}
+.bank-details dd {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+.bank-details code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: #f2f7f7;
+  padding: .2rem .45rem;
+  border-radius: 4px;
+}
+.copy-chip {
+  border: 1px solid #b8d3d1;
+  background: #fff;
+  color: var(--teal);
+  font: 600 .76rem/1 var(--sans);
+  padding: .35rem .6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.copy-chip:hover {
+  background: #edf7f6;
+  color: var(--navy);
+}
+.bank-copy-status:not(:empty) {
+  margin-top: .5rem;
+  font-size: .82rem;
+  color: var(--teal);
+  font-weight: 600;
+}
+.tax-note {
+  margin-top: .85rem;
+  font-size: .82rem;
+  color: #546075;
+}
+.qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.qr-frame {
+  position: relative;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  padding: 14px 14px 18px;
+  background: #fff;
+  width: min(100%, 240px);
+}
+.qr-canvas svg,
+.qr-canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.qr-label {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 0 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.qr-summary {
+  margin-top: 1.15rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.qr-hint {
+  margin-top: .35rem;
+  font-size: .82rem;
+  line-height: 1.5;
+  color: #546075;
+  max-width: 26ch;
+}
+@media (max-width: 54rem) {
+  .donate-box {
+    grid-template-columns: 1fr;
+  }
+  .qr-panel {
+    order: -1;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+}
 .donor .text-link { color: #fff; }
 .donor .text-link:hover { color: var(--mint); }
 .donor :focus-visible { outline-color: var(--mint); }

@@ -49,6 +49,25 @@
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
+.founder-portrait {
+  float: right;
+  width: min(44%, 15.5rem);
+  margin: .25rem 0 1.4rem 2rem;
+  text-align: center;
+}
+.founder-portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border-bottom: 4px solid var(--mint);
+}
+.founder-portrait figcaption {
+  margin-top: .55rem;
+  font-size: .82rem;
+  color: var(--teal);
+  font-weight: 500;
+}
 .letter-body p + p { margin-top: 1.15em; }
 .letter-body .founding {
   margin-block: 1.4em;
@@ -80,6 +99,13 @@
   flex-wrap: wrap-reverse;
   gap: 1.7rem;
   padding-block: 2rem 3.5rem;
+}
+@media (max-width: 36rem) {
+  .founder-portrait {
+    float: none;
+    width: min(72%, 15rem);
+    margin: 0 auto 1.6rem;
+  }
 }
 @media (max-width: 32rem) {
   .home-link { font-size: .69rem; gap: .25em; }

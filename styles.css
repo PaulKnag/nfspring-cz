@@ -216,7 +216,24 @@ h1 em {
 .mission-photo img { width: 100%; }
 .mission-photo figure { padding: 1.5rem 5% 0; text-align: center; }
 .mission-photo blockquote { color: var(--navy); font-size: 1.04rem; line-height: 1.65; }
-.mission-photo figcaption { color: var(--teal); margin-top: 1rem; font-size: .8rem; }
+.founder-credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  margin-top: 1.15rem;
+  text-align: left;
+}
+.mission-photo img.founder-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid var(--mint);
+  flex-shrink: 0;
+}
+.mission-photo figcaption { color: var(--teal); margin-top: 0; font-size: .84rem; font-weight: 500; }
 .mission-copy em { display: block; margin: .04em 0 .5em; }
 details { border-bottom: 1px solid var(--line); }
 summary {
